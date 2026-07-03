@@ -1,0 +1,68 @@
+/* ── Stat Card Premium Animations ─────────────────────────────────────────── */
+.stat-card {
+  transition: none;
+  position: static;
+  overflow: visible;
+}
+
+.stat-card:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
+
+.stat-card::after {
+  content: none;
+}
+
+.stat-card:hover::after {
+  left: auto;
+}
+
+.stat-icon {
+  transition: none;
+}
+
+.stat-card:hover .stat-icon {
+  transform: none;
+  box-shadow: none;
+}
+
+.stat-value {
+  transition: none;
+}
+
+.stat-card:hover .stat-value {
+  color: var(--text);
+  transform: none;
+}
+
+/* ── Hero / Branding Effects ─────────────────────────────────────────────── */
+.sparkle-glow {
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.6));
+  animation: pulse-soft 2s infinite;
+}
+
+/* ── Page Transitions ────────────────────────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 300ms, transform 300ms;
+}
+
+/* ── Custom Component Tweaks ─────────────────────────────────────────────── */
+.card {
+  composes: glass-card;
+}
+
+.card-flat {
+  background: #ffffff;
+  backdrop-filter: none;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-md);
+}

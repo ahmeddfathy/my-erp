@@ -1,0 +1,45 @@
+/* ─── Disable hover effects inside Accounting module ─────────────────────────
+ * Requested: no hover animations/color shifts on buttons or cards in المحاسبة.
+ * We scope everything under .accounting-scope so the rest of the app is
+ * unaffected. Keep :disabled and :focus-visible styles intact for a11y.
+ * -------------------------------------------------------------------------- */
+
+.accounting-scope .btn:hover:not(:disabled),
+.accounting-scope .btn-primary:hover:not(:disabled),
+.accounting-scope .btn-magic:hover:not(:disabled) {
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
+
+.accounting-scope .btn-secondary:hover:not(:disabled) {
+  background: var(--primary-bg);
+  border-color: var(--primary-border);
+  color: var(--primary-dark);
+}
+
+.accounting-scope .btn-ghost:hover:not(:disabled) {
+  background: rgba(99, 102, 241, 0.05);
+  border-color: transparent;
+  color: var(--primary);
+}
+
+/* Cards / stat-cards don't lift either */
+.accounting-scope .card:hover,
+.accounting-scope .stat-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transform: none;
+}
+
+/* Any generic button inside the scope */
+.accounting-scope button:hover:not(:disabled) {
+  transform: none;
+  filter: none;
+}
+
+/* Table rows: no hover tint inside المحاسبة (global style targets td/th) */
+.accounting-scope tbody tr:hover td,
+.accounting-scope tbody tr:hover th {
+  background: unset !important;
+  box-shadow: none !important;
+}

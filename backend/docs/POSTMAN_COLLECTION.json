@@ -1,0 +1,358 @@
+{
+  "info": {
+    "name": "CRM & WhatsApp API",
+    "description": "مجموعة كاملة من endpoints لنظام CRM ورسائل الواتساب",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "auth_token",
+      "value": "YOUR_AUTH_TOKEN_HERE",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/customers",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "customers"]
+            }
+          }
+        },
+        {
+          "name": "Get Customers with Filters",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/customers?search=محمد&governorate=القاهرة&min_orders=3&period=last_3_months",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "customers"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "محمد"
+                },
+                {
+                  "key": "governorate",
+                  "value": "القاهرة"
+                },
+                {
+                  "key": "min_orders",
+                  "value": "3"
+                },
+                {
+                  "key": "period",
+                  "value": "last_3_months"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customers - No Contact 30 Days",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/customers?no_contact_days=30",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "customers"],
+              "query": [
+                {
+                  "key": "no_contact_days",
+                  "value": "30"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customers - With Confirmed Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/customers?has_confirmed_orders=true",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "customers"],
+              "query": [
+                {
+                  "key": "has_confirmed_orders",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Customer Detailed Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/customers/1/detailed-stats",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "customers", "1", "detailed-stats"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/customers/stats",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "customers", "stats"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "item": [
+        {
+          "name": "Get Templates",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/templates",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "templates"]
+            }
+          }
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/categories",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "categories"]
+            }
+          }
+        },
+        {
+          "name": "Create Template",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category_id\": 1,\n  \"name\": \"قالب جديد\",\n  \"body\": \"مرحباً {customer_name}، شكراً لك!\",\n  \"variables\": [\"customer_name\"],\n  \"sort_order\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/templates",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "templates"]
+            }
+          }
+        },
+        {
+          "name": "Generate Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"template_id\": 1,\n  \"customer_id\": 1,\n  \"order_id\": 1,\n  \"custom_variables\": {\n    \"discount_percentage\": \"20\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/generate-message",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "generate-message"]
+            }
+          }
+        },
+        {
+          "name": "Send Message",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_id\": 1,\n  \"phone_number\": \"01012345678\",\n  \"message\": \"مرحباً، نود الاطمئنان على رضاك عن الطلب\",\n  \"order_id\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/send",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "send"]
+            }
+          }
+        },
+        {
+          "name": "Bulk Send",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customer_ids\": [1, 2, 3, 4, 5],\n  \"template_id\": 11,\n  \"custom_variables\": {\n    \"discount_percentage\": \"20\",\n    \"offer_end_date\": \"2026-05-31\"\n  }\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/bulk-send",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "bulk-send"]
+            }
+          }
+        },
+        {
+          "name": "Get Customer Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/customers/1/messages",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "customers", "1", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Get Order Messages",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/orders/1/messages",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "orders", "1", "messages"]
+            }
+          }
+        },
+        {
+          "name": "Get Statistics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{auth_token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/crm/whatsapp/statistics?start_date=2026-04-01&end_date=2026-04-30",
+              "host": ["{{base_url}}"],
+              "path": ["crm", "whatsapp", "statistics"],
+              "query": [
+                {
+                  "key": "start_date",
+                  "value": "2026-04-01"
+                },
+                {
+                  "key": "end_date",
+                  "value": "2026-04-30"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

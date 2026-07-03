@@ -1,0 +1,116 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Sidebar Light Mode Styles
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Sidebar Container */
+.app-sidebar {
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Mobile Sidebar */
+@media (max-width: 768px) {
+  .app-sidebar {
+    position: fixed;
+    right: 0;
+    top: 0;
+    transform: translateX(100%);
+    z-index: 1001;
+  }
+  
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .sidebar-toggle {
+    display: block !important;
+  }
+}
+
+/* Scrollbar Styling for Sidebar */
+.sidebar-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: #e2e8f0;
+  border-radius: 10px;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb:hover {
+  background: #cbd5e1;
+}
+
+/* Pulse Animation for Status Indicator */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.1);
+  }
+}
+
+.pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Nav Item Hover Effects */
+.app-sidebar a {
+  transition: all 0.2s ease;
+}
+
+/* Group Header Hover */
+.app-sidebar button:hover {
+  color: #475569 !important;
+}
+
+/* Active Nav Item Glow Effect */
+.app-sidebar [style*="background: #f0f4ff"] {
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.1);
+}
+
+/* Logout Button Hover */
+.app-sidebar button[style*="color: #f43f5e"]:hover {
+  background: rgba(244, 63, 94, 0.1);
+  border-radius: 8px;
+}
+
+/* Profile Card Hover */
+.app-sidebar > div:last-child > div:hover {
+  background: #f1f5f9 !important;
+  transition: background 0.2s ease;
+}
+
+/* Smooth Transitions */
+.app-sidebar * {
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Hide Scrollbar but Keep Functionality */
+.hide-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .app-sidebar {
+    width: 228px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-sidebar {
+    width: min(244px, 82vw);
+  }
+}

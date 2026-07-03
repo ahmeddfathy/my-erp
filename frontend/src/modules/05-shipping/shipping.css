@@ -1,0 +1,266 @@
+/* ─── Shipping module: calmer hovers (aligned with accounting-scope) ───────── */
+
+.shipping-scope .btn:hover:not(:disabled),
+.shipping-scope .btn-primary:hover:not(:disabled),
+.shipping-scope .btn-magic:hover:not(:disabled) {
+  opacity: 1;
+  transform: none;
+  box-shadow: none;
+}
+
+.shipping-scope .btn-secondary:hover:not(:disabled) {
+  background: var(--primary-bg);
+  border-color: var(--primary-border);
+  color: var(--primary-dark);
+}
+
+.shipping-action-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.shipping-scope .shipping-action-btn,
+.shipping-scope .shipping-filter-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid #b9d8ff;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef6ff 100%);
+  color: #1d4ed8;
+  box-shadow: 0 10px 24px rgba(37, 99, 235, 0.08);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.shipping-main-tabs {
+  display: flex;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 20px;
+  padding: 6px;
+  overflow-x: auto;
+  background: #ffffff;
+  border: 1px solid #d9e5f3;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.055);
+}
+
+.shipping-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.shipping-tab-btn.active {
+  background: linear-gradient(180deg, #eef6ff 0%, #e4f0ff 100%);
+  border-color: #c8dcff;
+  color: #1d4ed8;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+}
+
+.shipping-status-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 6px;
+  overflow-x: auto;
+  border: 1px solid #d9e5f3;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  box-shadow: inset 0 -1px 0 #dceaff;
+}
+
+.shipping-status-tab {
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.shipping-status-tab.active {
+  background: #eaf4ff;
+  border-color: #b9d8ff;
+  color: #0369a1;
+  box-shadow: 0 8px 20px rgba(14, 165, 233, 0.1);
+}
+
+.shipping-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.shipping-scope .shipping-filter-select {
+  width: 150px;
+  min-height: 44px;
+  margin: 0;
+  border-color: #d5e1ef;
+  border-radius: 12px;
+  background-color: #ffffff;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.045);
+  font-weight: 800;
+}
+
+.shipping-scope .btn-ghost:hover:not(:disabled) {
+  background: rgba(6, 182, 212, 0.06);
+  border-color: transparent;
+  color: #0891b2;
+}
+
+.shipping-scope .card:hover,
+.shipping-scope .stat-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transform: none;
+}
+
+.shipping-scope button:hover:not(:disabled) {
+  transform: none;
+  filter: none;
+}
+
+.shipping-scope tbody tr:hover td,
+.shipping-scope tbody tr:hover th {
+  background: unset !important;
+  box-shadow: none !important;
+}
+
+.shipping-shipments-table-wrapper {
+  width: calc(100% + 32px);
+  max-width: none;
+  margin-inline: -16px;
+  overflow-x: hidden;
+  overflow-y: hidden;
+}
+
+.shipping-shipments-table {
+  width: 100%;
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.shipping-shipments-table th,
+.shipping-shipments-table td {
+  padding: 10px 6px;
+  box-sizing: border-box;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.shipping-shipments-table th {
+  padding-block: 12px;
+  font-size: 10.5px;
+}
+
+.shipping-shipments-table th:nth-child(1),
+.shipping-shipments-table td:nth-child(1) {
+  width: 3%;
+  text-align: center;
+}
+
+.shipping-shipments-table th:nth-child(2),
+.shipping-shipments-table td:nth-child(2) {
+  width: 13%;
+}
+
+.shipping-shipments-table th:nth-child(3),
+.shipping-shipments-table td:nth-child(3) {
+  width: 12%;
+}
+
+.shipping-shipments-table th:nth-child(4),
+.shipping-shipments-table td:nth-child(4) {
+  width: 13%;
+}
+
+.shipping-shipments-table th:nth-child(5),
+.shipping-shipments-table td:nth-child(5) {
+  width: 8%;
+}
+
+.shipping-shipments-table th:nth-child(6),
+.shipping-shipments-table td:nth-child(6) {
+  width: 9%;
+}
+
+.shipping-shipments-table th:nth-child(7),
+.shipping-shipments-table td:nth-child(7) {
+  width: 15%;
+}
+
+.shipping-shipments-table th:nth-child(8),
+.shipping-shipments-table td:nth-child(8) {
+  width: 12%;
+}
+
+.shipping-shipments-table th:nth-child(9),
+.shipping-shipments-table td:nth-child(9) {
+  width: 15%;
+}
+
+.shipping-shipments-table td:nth-child(2),
+.shipping-shipments-table td:nth-child(3) {
+  direction: ltr;
+  text-align: right;
+}
+
+.shipping-shipments-table td:nth-child(8) span {
+  display: inline-flex;
+  max-width: 100%;
+  white-space: normal;
+  line-height: 1.45;
+}
+
+.shipping-shipments-table td:nth-child(9) > div {
+  justify-content: flex-start;
+}
+
+.shipping-shipments-table td:nth-child(9) .btn {
+  flex: 0 0 auto;
+  min-height: 26px;
+  padding: 3px 6px !important;
+  font-size: 10.5px !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .shipping-shipments-table-wrapper {
+    width: calc(100% + 16px);
+    margin-inline: -8px;
+  }
+
+  .shipping-shipments-table {
+    min-width: 0;
+  }
+
+  .shipping-shipments-table th,
+  .shipping-shipments-table td {
+    padding: 8px 5px;
+    font-size: 11px;
+  }
+
+  .shipping-shipments-table th {
+    font-size: 10px;
+  }
+}

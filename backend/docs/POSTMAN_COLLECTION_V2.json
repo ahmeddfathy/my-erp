@@ -1,0 +1,755 @@
+{
+  "info": {
+    "name": "Majeek Store System API",
+    "description": "Complete API collection for Majeek multi-store e-commerce management system.\n\n## Setup\n1. Set `base_url` variable to your API URL (default: http://localhost:8000/api)\n2. Run the Login request first — token is auto-saved\n3. All other requests use the saved token automatically\n\n## Variables\n- `base_url`: API base URL\n- `token`: Auto-set after login\n- `order_id`: Set after creating an order\n- `product_id`: Set after creating a product",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api" },
+    { "key": "token", "value": "" },
+    { "key": "order_id", "value": "1" },
+    { "key": "product_id", "value": "1" },
+    { "key": "variant_id", "value": "1" },
+    { "key": "customer_id", "value": "1" },
+    { "key": "store_id", "value": "1" },
+    { "key": "warehouse_id", "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "01 - Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "if (pm.response.code === 200) {",
+                "  const json = pm.response.json();",
+                "  pm.collectionVariables.set('token', json.token);",
+                "  pm.test('Login successful', () => pm.expect(json.token).to.be.a('string'));",
+                "  pm.test('User returned', () => pm.expect(json.user).to.have.property('id'));",
+                "} else {",
+                "  pm.test('Login failed', () => pm.expect(pm.response.code).to.equal(200));",
+                "}"
+              ]
+            }
+          }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "url": "{{base_url}}/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"email\": \"admin@majeek.com\", \"password\": \"password\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/logout"
+          }
+        },
+        {
+          "name": "Get Current User",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Has permissions', () => {",
+                "  const json = pm.response.json();",
+                "  pm.expect(json.all_permissions).to.be.an('array');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/user"
+          }
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/change-password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"current_password\": \"password\", \"new_password\": \"newpassword123\", \"new_password_confirmation\": \"newpassword123\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Orders",
+      "item": [
+        {
+          "name": "List Orders",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Paginated response', () => {",
+                "  const json = pm.response.json();",
+                "  pm.expect(json).to.have.property('data');",
+                "  pm.expect(json).to.have.property('total');",
+                "  pm.expect(json.per_page).to.be.at.most(200);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/orders?per_page=20&status=new",
+              "query": [
+                { "key": "per_page", "value": "20" },
+                { "key": "status", "value": "new" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "date_from", "value": "", "disabled": true },
+                { "key": "date_to", "value": "", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Order",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                "if (pm.response.code === 201) {",
+                "  const json = pm.response.json();",
+                "  pm.collectionVariables.set('order_id', json.order.id);",
+                "  pm.test('Order number generated', () => pm.expect(json.order.order_number).to.be.a('string'));",
+                "}"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/orders",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"store_id\": {{store_id}},\n  \"customer_name\": \"أحمد محمد\",\n  \"customer_phone\": \"01012345678\",\n  \"customer_address\": \"123 شارع التحرير\",\n  \"governorate\": \"القاهرة\",\n  \"region\": \"وسط البلد\",\n  \"discount_amount\": 0,\n  \"deposit_amount\": 0,\n  \"items\": [\n    {\n      \"variant_id\": {{variant_id}},\n      \"qty\": 2,\n      \"unit_price\": 150\n    }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Get Order",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Has items', () => {",
+                "  const json = pm.response.json();",
+                "  pm.expect(json.items).to.be.an('array');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/orders/{{order_id}}"
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200 or 422', () => {",
+                "  pm.expect([200, 422]).to.include(pm.response.code);",
+                "});",
+                "if (pm.response.code === 422) {",
+                "  pm.test('Invalid transition message', () => {",
+                "    const json = pm.response.json();",
+                "    pm.expect(json.errors).to.have.property('status');",
+                "  });",
+                "}"
+              ]
+            }
+          }],
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/orders/{{order_id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"confirmed\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Add Items to Order",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/orders/{{order_id}}/items",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\"variant_id\": {{variant_id}}, \"qty\": 1, \"unit_price\": 100}\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Add Note to Order",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/orders/{{order_id}}/notes",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\": \"ملاحظة تجريبية على الأوردر\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Assign Order",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/orders/{{order_id}}/assign",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"user_id\": 1}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Get Order Status Log",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Returns array', () => pm.expect(pm.response.json()).to.be.an('array'));"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/orders/{{order_id}}/status-log"
+          }
+        },
+        {
+          "name": "Get Order Audit Log",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/orders/{{order_id}}/audit-log"
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Products",
+      "item": [
+        {
+          "name": "List Products",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/products?per_page=20",
+              "query": [
+                { "key": "per_page", "value": "20" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "is_active", "value": "1", "disabled": true },
+                { "key": "with_stock", "value": "1", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Product",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                "if (pm.response.code === 201) {",
+                "  const json = pm.response.json();",
+                "  pm.collectionVariables.set('product_id', json.product.id);",
+                "  if (json.product.variants && json.product.variants.length > 0) {",
+                "    pm.collectionVariables.set('variant_id', json.product.variants[0].id);",
+                "  }",
+                "}"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/products",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"منتج تجريبي\",\n  \"description\": \"وصف المنتج\",\n  \"is_active\": true,\n  \"variants\": [\n    {\n      \"sku\": \"TEST-001\",\n      \"selling_price\": 150,\n      \"cost_price\": 80\n    }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Get Product",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/products/{{product_id}}"
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/products/{{product_id}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"name\": \"منتج محدث\", \"is_active\": true}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "List Colors",
+          "request": { "method": "GET", "url": "{{base_url}}/colors" }
+        },
+        {
+          "name": "List Sizes",
+          "request": { "method": "GET", "url": "{{base_url}}/sizes" }
+        }
+      ]
+    },
+    {
+      "name": "04 - Inventory",
+      "item": [
+        {
+          "name": "Get Inventory Balances",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Paginated', () => pm.expect(pm.response.json()).to.have.property('data'));"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/inventory/balances"
+          }
+        },
+        {
+          "name": "Adjust Stock",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200 or 422', () => {",
+                "  pm.expect([200, 422]).to.include(pm.response.code);",
+                "});",
+                "if (pm.response.code === 422) {",
+                "  pm.test('Negative stock prevented', () => {",
+                "    pm.expect(pm.response.json().message).to.include('سالب');",
+                "  });",
+                "}"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/inventory/adjust",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"variant_id\": {{variant_id}},\n  \"warehouse_id\": {{warehouse_id}},\n  \"qty_change\": 10,\n  \"notes\": \"إضافة مخزون تجريبي\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Get Stock Movements",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/inventory/movements"
+          }
+        },
+        {
+          "name": "Get Warehouses",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/inventory/warehouses"
+          }
+        },
+        {
+          "name": "Low Stock Alert",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/inventory/alerts/low-stock"
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Shipping",
+      "item": [
+        {
+          "name": "List Shipments",
+          "request": { "method": "GET", "url": "{{base_url}}/shipments" }
+        },
+        {
+          "name": "Ready to Ship Orders",
+          "request": { "method": "GET", "url": "{{base_url}}/shipments/ready-to-ship" }
+        },
+        {
+          "name": "Create Shipment",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/shipments",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": {{order_id}},\n  \"type\": \"manual\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "List Shipping Companies",
+          "request": { "method": "GET", "url": "{{base_url}}/shipping-companies" }
+        },
+        {
+          "name": "List Shipping Delegates",
+          "request": { "method": "GET", "url": "{{base_url}}/shipping-delegates" }
+        }
+      ]
+    },
+    {
+      "name": "06 - Returns & Exchanges",
+      "item": [
+        {
+          "name": "List Returns",
+          "request": { "method": "GET", "url": "{{base_url}}/returns" }
+        },
+        {
+          "name": "Create Return",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 201 or 403 or 422', () => {",
+                "  pm.expect([201, 403, 422]).to.include(pm.response.code);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/returns",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": {{order_id}},\n  \"type\": \"partial\",\n  \"reason\": \"العميل غير راضٍ\",\n  \"reason_category\": \"customer_changed_mind\",\n  \"items\": [\n    {\n      \"variant_id\": {{variant_id}},\n      \"qty\": 1,\n      \"returned_to_stock\": true,\n      \"condition\": \"good\"\n    }\n  ]\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "List Exchanges",
+          "request": { "method": "GET", "url": "{{base_url}}/exchanges" }
+        }
+      ]
+    },
+    {
+      "name": "07 - Accounting",
+      "item": [
+        {
+          "name": "List Collections",
+          "request": { "method": "GET", "url": "{{base_url}}/accounting/collections" }
+        },
+        {
+          "name": "Pending Collections",
+          "request": { "method": "GET", "url": "{{base_url}}/accounting/collections/pending" }
+        },
+        {
+          "name": "Record Collection",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 201 or 422', () => {",
+                "  pm.expect([201, 422]).to.include(pm.response.code);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/accounting/collections",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"order_id\": {{order_id}},\n  \"financial_status\": \"collected\"\n}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "List Expenses",
+          "request": { "method": "GET", "url": "{{base_url}}/accounting/expenses" }
+        },
+        {
+          "name": "Expenses Summary",
+          "request": { "method": "GET", "url": "{{base_url}}/accounting/expenses/summary" }
+        },
+        {
+          "name": "Financial Summary",
+          "request": { "method": "GET", "url": "{{base_url}}/accounting/financial-summary" }
+        }
+      ]
+    },
+    {
+      "name": "08 - Reports",
+      "item": [
+        {
+          "name": "Operational Report",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Has by_status', () => pm.expect(pm.response.json()).to.have.property('by_status'));"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/reports/operational?date_from=2026-01-01&date_to=2026-12-31",
+              "query": [
+                { "key": "date_from", "value": "2026-01-01" },
+                { "key": "date_to", "value": "2026-12-31" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Team Performance Report",
+          "request": { "method": "GET", "url": "{{base_url}}/reports/team-performance" }
+        },
+        {
+          "name": "Inventory Report",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Has low_stock', () => pm.expect(pm.response.json()).to.have.property('low_stock'));"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "url": "{{base_url}}/reports/inventory" }
+        },
+        {
+          "name": "Returns Report",
+          "request": { "method": "GET", "url": "{{base_url}}/reports/returns" }
+        },
+        {
+          "name": "Financial Report",
+          "request": { "method": "GET", "url": "{{base_url}}/reports/financial" }
+        },
+        {
+          "name": "Product Profitability",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Returns array', () => pm.expect(pm.response.json()).to.be.an('array'));",
+                "if (pm.response.json().length > 0) {",
+                "  pm.test('Has margin field', () => {",
+                "    pm.expect(pm.response.json()[0]).to.have.property('margin');",
+                "  });",
+                "}"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "url": "{{base_url}}/reports/product-profitability" }
+        },
+        {
+          "name": "Delegates Report",
+          "request": { "method": "GET", "url": "{{base_url}}/reports/delegates" }
+        },
+        {
+          "name": "Pending Orders Report",
+          "request": { "method": "GET", "url": "{{base_url}}/reports/pending-orders" }
+        }
+      ]
+    },
+    {
+      "name": "09 - CRM",
+      "item": [
+        {
+          "name": "List Customers",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/crm/customers?per_page=20",
+              "query": [
+                { "key": "per_page", "value": "20" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "blacklisted", "value": "false", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Customer Stats",
+          "request": { "method": "GET", "url": "{{base_url}}/crm/customers/stats" }
+        },
+        {
+          "name": "Find Customer by Phone",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/crm/customers/find-by-phone",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"phone\": \"01012345678\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Customer Detailed Stats",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/crm/customers/{{customer_id}}/detailed-stats"
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 - Notifications",
+      "item": [
+        {
+          "name": "List Notifications",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));"
+              ]
+            }
+          }],
+          "request": { "method": "GET", "url": "{{base_url}}/notifications" }
+        },
+        {
+          "name": "Unread Count",
+          "request": { "method": "GET", "url": "{{base_url}}/notifications/unread-count" }
+        },
+        {
+          "name": "Mark All as Read",
+          "request": { "method": "POST", "url": "{{base_url}}/notifications/read-all" }
+        }
+      ]
+    },
+    {
+      "name": "11 - Security Tests",
+      "item": [
+        {
+          "name": "Unauthenticated Request → 401",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Returns 401 JSON', () => {",
+                "  pm.response.to.have.status(401);",
+                "  pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json');",
+                "  pm.expect(pm.response.json()).to.have.property('message');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{base_url}}/orders"
+          }
+        },
+        {
+          "name": "Invalid Status Transition → 422",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('Returns 422 with errors', () => {",
+                "  pm.response.to.have.status(422);",
+                "  pm.expect(pm.response.json()).to.have.property('errors');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/orders/{{order_id}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"status\": \"delivered\"}",
+              "options": { "raw": { "language": "json" } }
+            }
+          }
+        },
+        {
+          "name": "Per Page Cap Test → max 200",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('per_page capped at 200', () => {",
+                "  const json = pm.response.json();",
+                "  pm.expect(json.per_page).to.be.at.most(200);",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/orders?per_page=9999"
+          }
+        },
+        {
+          "name": "Store Token Not Exposed",
+          "event": [{
+            "listen": "test",
+            "script": {
+              "exec": [
+                "pm.test('easy_orders_token not in response', () => {",
+                "  const body = pm.response.text();",
+                "  pm.expect(body).to.not.include('easy_orders_token');",
+                "});"
+              ]
+            }
+          }],
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/stores/{{store_id}}"
+          }
+        }
+      ]
+    }
+  ]
+}
